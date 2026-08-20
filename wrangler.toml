@@ -1,0 +1,19 @@
+name = "securitytxt-techclick"
+main = "src/index.js"
+compatibility_date = "2026-08-20"
+account_id = "65aa28b5b1d1c233c0ab798f79342c5b"
+workers_dev = true
+
+[observability]
+enabled = true
+head_sampling_rate = 0.1
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[routes]]
+pattern = "securitytxt.techclick.in"
+custom_domain = true
+

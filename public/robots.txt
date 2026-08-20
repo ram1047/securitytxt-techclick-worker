@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://securitytxt.techclick.in/sitemap.xml
+

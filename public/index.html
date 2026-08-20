@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>security.txt Checker and Generator | Techclick</title>
+    <meta name="description" content="Validate, analyze, and generate RFC 9116 security.txt files with Techclick.">
+    <link rel="canonical" href="https://securitytxt.techclick.in/">
+    <meta property="og:title" content="Techclick security.txt Checker">
+    <meta property="og:description" content="RFC 9116 checker, paste analyzer, and generator for vulnerability disclosure discovery.">
+    <meta property="og:url" content="https://securitytxt.techclick.in/">
+    <meta name="theme-color" content="#175b49">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="https://techclick.in/" aria-label="Techclick home">
+        <span class="brand-mark">TC</span>
+        <span>
+          <strong>Techclick</strong>
+          <small>security.txt</small>
+        </span>
+      </a>
+      <nav>
+        <a href="https://headers.techclick.in/">Headers</a>
+        <a href="https://recon.techclick.in/">Recon</a>
+        <a href="https://ai.techclick.in/contact?source=securitytxt-tool">Training</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Vulnerability disclosure discovery</p>
+          <h1>Check whether researchers can find the right security contact.</h1>
+          <p class="intro">Validate a public domain, paste an existing file, or generate a clean RFC 9116 starter with Contact, Policy, Canonical, Preferred-Languages, and Expires fields.</p>
+        </div>
+        <div class="signal-map" aria-label="security.txt workflow">
+          <span>/.well-known</span>
+          <span>Contact</span>
+          <span>Policy</span>
+          <span>Expires</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="tool-panel">
+          <div class="panel-head">
+            <h2>Live domain check</h2>
+            <button id="sampleBtn" type="button">Sample</button>
+          </div>
+          <form id="domainForm" class="domain-form">
+            <input id="domainInput" type="text" inputmode="url" autocomplete="off" placeholder="example.com" aria-label="Domain">
+            <button class="primary" type="submit">Check</button>
+          </form>
+          <span id="domainStatus" class="status" role="status">Ready</span>
+        </article>
+
+        <article class="score-panel">
+          <span class="label">Score</span>
+          <strong id="score">--</strong>
+          <span id="grade">Waiting for input</span>
+          <div id="stats" class="stats"></div>
+          <div class="actions">
+            <button id="copyReportBtn" type="button" disabled>Copy report</button>
+            <button id="exportJsonBtn" type="button" disabled>Export JSON</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="results-grid">
+        <article>
+          <h2>Findings</h2>
+          <div id="findings" class="stack muted">Run a check or paste a file.</div>
+        </article>
+        <article>
+          <h2>Starter file</h2>
+          <pre id="starterOutput">Generated output will appear here.</pre>
+        </article>
+      </section>
+
+      <section class="split-tools">
+        <article class="tool-panel">
+          <div class="panel-head">
+            <h2>Paste analyzer</h2>
+            <button id="analyzeSampleBtn" type="button">Use sample</button>
+          </div>
+          <textarea id="pasteInput" spellcheck="false" placeholder="Paste security.txt content..."></textarea>
+          <div class="run-row">
+            <button id="analyzeBtn" class="primary" type="button">Analyze paste</button>
+            <span id="pasteStatus" class="status">Ready</span>
+          </div>
+        </article>
+
+        <article class="tool-panel">
+          <h2>Generator</h2>
+          <form id="generatorForm" class="generator-form">
+            <label>Domain <input id="genDomain" type="text" value="example.com"></label>
+            <label>Security email <input id="genEmail" type="email" value="security@example.com"></label>
+            <label>Policy URL <input id="genPolicy" type="url" value="https://example.com/vulnerability-disclosure-policy"></label>
+            <label>Languages <input id="genLanguages" type="text" value="en"></label>
+            <button class="primary" type="submit">Generate</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="learner-path" data-launch-path="securitytxt-vdp-practice-20260820">
+        <div>
+          <p class="eyebrow">Techclick next step</p>
+          <h2>Turn disclosure hygiene into interview-ready evidence.</h2>
+          <p>Use the result to explain vulnerability disclosure scope, safe reporting channels, policy freshness, and the difference between a machine-readable contact file and a complete VDP.</p>
+        </div>
+        <div class="path-actions">
+          <a class="primary-link" href="https://ai.techclick.in/interview?topic=vulnerability-disclosure-securitytxt&source=securitytxt-tool">Practice interview</a>
+          <a href="https://exam.techclick.in/catalog.html?q=secure%20by%20design&source=securitytxt-tool">Secure by Design exam</a>
+          <a href="https://headers.techclick.in/?source=securitytxt-tool">Check headers</a>
+          <a href="https://ai.techclick.in/contact?source=securitytxt-tool&topic=product-security">Discuss training</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Techclick product security learning tool</span>
+      <span>Domain-only fetch, paste-only analysis, no credential collection.</span>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
+
