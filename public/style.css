@@ -202,12 +202,23 @@ h2 {
 .panel-head,
 .run-row,
 .actions,
+.mini-actions,
 .path-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.mini-actions {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.mini-actions button {
+  padding: 8px 10px;
+  font-size: 13px;
 }
 
 .domain-form {
@@ -409,4 +420,3 @@ footer {
     min-height: 220px;
   }
 }
-

@@ -1,5 +1,6 @@
 const SERVICE_NAME = "securitytxt-techclick";
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
+const BUILD = "starter-export-20260821";
 const CANONICAL = "https://securitytxt.techclick.in/";
 const MAX_SECURITY_TXT_BYTES = 40000;
 const DOMAIN_RE = /^(?=.{1,253}$)(?!-)(?:[a-z0-9-]{1,63}\.)+[a-z]{2,63}$/i;
@@ -45,7 +46,7 @@ const SOURCE_LINKS = [
   },
   {
     label: "CISA Secure by Design pledge",
-    url: "https://www.cisa.gov/sites/default/files/2024-05/CISA%20Secure%20by%20Design%20Pledge_508c.pdf",
+    url: "https://www.cisa.gov/securebydesign/pledge",
     note: "references machine-readable vulnerability-disclosure policy discovery as customer evidence"
   }
 ];
@@ -462,6 +463,7 @@ async function handleApi(request, pathname) {
       ok: true,
       service: SERVICE_NAME,
       version: VERSION,
+      build: BUILD,
       canonical: CANONICAL,
       routes: PUBLIC_ROUTES,
       discovery: ["/robots.txt", "/sitemap.xml", "/site.webmanifest", "/manifest.json"],

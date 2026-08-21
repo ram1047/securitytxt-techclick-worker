@@ -70,13 +70,19 @@
         </article>
       </section>
 
-      <section class="results-grid">
+      <section class="results-grid" data-product-upgrade="securitytxt-starter-export-20260821">
         <article>
           <h2>Findings</h2>
           <div id="findings" class="stack muted">Run a check or paste a file.</div>
         </article>
         <article>
-          <h2>Starter file</h2>
+          <div class="panel-head">
+            <h2>Starter file</h2>
+            <div class="mini-actions">
+              <button id="copyStarterBtn" type="button" disabled>Copy starter</button>
+              <button id="downloadStarterBtn" type="button" disabled>Download security.txt</button>
+            </div>
+          </div>
           <pre id="starterOutput">Generated output will appear here.</pre>
         </article>
       </section>
@@ -129,4 +135,3 @@
     <script src="/app.js" type="module"></script>
   </body>
 </html>
-

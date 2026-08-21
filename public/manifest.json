@@ -1,0 +1,15 @@
+{
+  "name": "Techclick security.txt Checker",
+  "short_name": "security.txt",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfcfb",
+  "theme_color": "#175b49",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ const pasteInput = document.querySelector("#pasteInput");
 const pasteStatus = document.querySelector("#pasteStatus");
 const copyReportBtn = document.querySelector("#copyReportBtn");
 const exportJsonBtn = document.querySelector("#exportJsonBtn");
+const copyStarterBtn = document.querySelector("#copyStarterBtn");
+const downloadStarterBtn = document.querySelector("#downloadStarterBtn");
 const generatorForm = document.querySelector("#generatorForm");
 
 let lastResult = null;
@@ -83,6 +85,27 @@ exportJsonBtn.addEventListener("click", () => {
   URL.revokeObjectURL(link.href);
 });
 
+copyStarterBtn.addEventListener("click", async () => {
+  if (!lastResult) return;
+  const starter = starterText(lastResult);
+  if (!starter) return;
+  await navigator.clipboard.writeText(starter);
+  copyStarterBtn.textContent = "Copied";
+  window.setTimeout(() => { copyStarterBtn.textContent = "Copy starter"; }, 1600);
+});
+
+downloadStarterBtn.addEventListener("click", () => {
+  if (!lastResult) return;
+  const starter = starterText(lastResult);
+  if (!starter) return;
+  const blob = new Blob([`${starter.trim()}\n`], { type: "text/plain;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = filenameForStarter(lastResult);
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
 async function postJson(url, payload) {
   const response = await fetch(url, {
     method: "POST",
@@ -112,6 +135,8 @@ function renderResult(result) {
   starterOutput.textContent = analysis.starter || result.securityTxt || "";
   copyReportBtn.disabled = false;
   exportJsonBtn.disabled = false;
+  copyStarterBtn.disabled = !starterText(result);
+  downloadStarterBtn.disabled = !starterText(result);
 }
 
 function renderFinding(item) {
@@ -125,6 +150,7 @@ function renderFinding(item) {
 function markdownReport(result) {
   const analysis = result.analysis || {};
   const rows = (analysis.findings || []).map((item) => `- ${item.level.toUpperCase()}: ${item.title} - ${item.fix}`).join("\n");
+  const starter = starterText(result);
   return [
     `# Techclick security.txt report`,
     ``,
@@ -135,7 +161,7 @@ function markdownReport(result) {
     ``,
     `Starter output:`,
     "```",
-    analysis.starter || "",
+    starter || "",
     "```"
   ].join("\n");
 }
@@ -148,3 +174,12 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 }
 
+function starterText(result) {
+  return String(result?.analysis?.starter || result?.securityTxt || "").trim();
+}
+
+function filenameForStarter(result) {
+  const target = String(result?.domain || "starter").toLowerCase().replace(/[^a-z0-9.-]+/g, "-").replace(/^-+|-+$/g, "");
+  const prefix = target && target !== "paste" ? target : "techclick-starter";
+  return `${prefix}-security.txt`;
+}
