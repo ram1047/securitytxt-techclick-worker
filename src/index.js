@@ -516,14 +516,72 @@ async function handleApi(request, pathname) {
     }
   }
   if (pathname.startsWith("/api/")) {
-    return jsonResponse({ ok: false, error: "Not found", routes: PUBLIC_ROUTES }, 404);
+    return new Response(JSON.stringify({ ok: false, error: "Not found", routes: PUBLIC_ROUTES }, null, 2), {
+      status: 404,
+      headers: withSecurity(new Headers({
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-robots-tag": "noindex, follow"
+      }))
+    });
   }
   return null;
+}
+
+function canonicalRedirect(url) {
+  const host = url.hostname.toLowerCase();
+  const isProdHost = host === "securitytxt.techclick.in" || host === "www.securitytxt.techclick.in";
+  const isIndexAlias = url.pathname === "/index.html" || url.pathname === "/index.htm";
+  if ((isProdHost && (url.protocol === "http:" || host === "www.securitytxt.techclick.in")) || isIndexAlias) {
+    const targetPath = isIndexAlias ? "/" : url.pathname;
+    const target = `${isProdHost ? "https://securitytxt.techclick.in" : url.origin}${targetPath}${url.search}`;
+    return new Response(null, {
+      status: 301,
+      headers: withSecurity(new Headers({
+        "location": target,
+        "cache-control": "public, max-age=86400"
+      }))
+    });
+  }
+  return null;
+}
+
+function notFoundHtml(head = false) {
+  const html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 Not Found | Techclick security.txt Checker</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">404 Not Found</p>
+        <h1>Page not found</h1>
+        <p class="intro">The page you requested does not exist on securitytxt.techclick.in.</p>
+        <p><a class="primary-link" href="/">Return to security.txt Checker</a></p>
+      </div>
+    </main>
+  </body>
+</html>`;
+  return new Response(head ? null : html, {
+    status: 404,
+    headers: withSecurity(new Headers({
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-robots-tag": "noindex, follow"
+    }))
+  });
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const redirect = canonicalRedirect(url);
+    if (redirect) return redirect;
     const apiResponse = await handleApi(request, url.pathname);
     if (apiResponse) return apiResponse;
     if (request.method === "HEAD" && HEALTH_PATHS.has(url.pathname)) return jsonResponse({ ok: true }, 200, true);
@@ -532,7 +590,7 @@ export default {
     }
     const response = await env.ASSETS.fetch(request);
     if (response.status !== 404) return withAssetHeaders(response);
-    return withAssetHeaders(await env.ASSETS.fetch(new Request(new URL("/", url), request)));
+    return notFoundHtml(request.method === "HEAD");
   }
 };
 

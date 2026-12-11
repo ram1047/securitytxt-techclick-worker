@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /admin
+Disallow: /paid/
 
 Sitemap: https://securitytxt.techclick.in/sitemap.xml
-
