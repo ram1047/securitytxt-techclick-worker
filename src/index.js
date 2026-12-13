@@ -20,7 +20,7 @@ const PUBLIC_ROUTES = [
 ];
 
 const SECURITY_HEADERS = {
-  "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  "content-security-policy": "default-src 'self'; script-src 'self' https://stats.techclick.in; style-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.techclick.in; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-content-type-options": "nosniff",
   "x-frame-options": "DENY",
